@@ -38,7 +38,7 @@ github:
   pull_requests:
     # Allow "Enable auto-merge" on PRs: they merge once approved and the required checks pass.
     # Without a required check auto-merge would merge as soon as the PR is approved, before CI
-    # finishes, so the "Require build check" ruleset below must stay in place.
+    # finishes, so the "Require CI checks" ruleset below must stay in place.
     allow_auto_merge: true
     # Offer the "Update branch" button when a PR is behind main
     allow_update_branch: true
@@ -49,12 +49,12 @@ github:
       required_pull_request_reviews:
         required_approving_review_count: 1
   rulesets:
-    # The "build" CI job must pass before a PR merges, so auto-merge waits for it.
+    # The "build" and zizmor CI jobs must pass before a PR merges, so auto-merge waits for them.
     # Kept in a ruleset rather than under protected_branches so committers can still override it
     # (e.g. to merge a fix when CI itself is broken). Raw syntax because the convenience syntax
     # can only name teams as bypass actors, and the .asf.yaml tooling cannot read secret teams.
     # Same pattern as apache/airflow-site's "Require build check" ruleset.
-    - name: "Require build check"
+    - name: "Require CI checks"
       target: branch
       enforcement: active
       conditions:
@@ -73,6 +73,7 @@ github:
             strict_required_status_checks_policy: false
             required_status_checks:
               - context: "build"
+              - context: "Check workflows with zizmor"
 notifications:
   commits:      commits@airflow.apache.org
   discussions:  commits@airflow.apache.org

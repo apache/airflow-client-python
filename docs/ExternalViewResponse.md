@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **icon_dark_mode** | **str** |  | [optional] 
 **name** | **str** |  | 
 **nav_top_level** | **bool** |  | [optional] 
+**show_icon_with_label** | **bool** |  | [optional] 
 **url_route** | **str** |  | [optional] 
 
 ## Example

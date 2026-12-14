@@ -28,8 +28,8 @@ class DagBundleFileResponse(BaseModel):
     """
     A file in a Dag bundle, as the Dag processor last saw it.
     """ # noqa: E501
-    dag_count: StrictInt = Field(description="Number of live Dags the file defines that the caller may read.")
-    import_error_count: Optional[StrictInt] = None
+    dag_count: StrictInt = Field(description="Number of live Dags the file defines, including Dags the caller may not read.")
+    import_error_count: StrictInt = Field(description="Number of import errors recorded against the file, which is at most one. Reading the error itself is authorized separately, through ``GET /importErrors``.")
     last_parse_duration: Optional[Union[StrictFloat, StrictInt]] = None
     last_parsed_time: Optional[datetime] = None
     relative_fileloc: StrictStr

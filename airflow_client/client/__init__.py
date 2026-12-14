@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "3.4.0"
+__version__ = "3.4.1"
 
 # Define package exports
 __all__ = [
@@ -135,6 +135,7 @@ __all__ = [
     "ConnectionBody",
     "ConnectionCollectionResponse",
     "ConnectionResponse",
+    "ConnectionTestBody",
     "ConnectionTestQueuedResponse",
     "ConnectionTestRequestBody",
     "ConnectionTestResponse",
@@ -405,6 +406,7 @@ from airflow_client.client.models.config_section import ConfigSection as ConfigS
 from airflow_client.client.models.connection_body import ConnectionBody as ConnectionBody
 from airflow_client.client.models.connection_collection_response import ConnectionCollectionResponse as ConnectionCollectionResponse
 from airflow_client.client.models.connection_response import ConnectionResponse as ConnectionResponse
+from airflow_client.client.models.connection_test_body import ConnectionTestBody as ConnectionTestBody
 from airflow_client.client.models.connection_test_queued_response import ConnectionTestQueuedResponse as ConnectionTestQueuedResponse
 from airflow_client.client.models.connection_test_request_body import ConnectionTestRequestBody as ConnectionTestRequestBody
 from airflow_client.client.models.connection_test_response import ConnectionTestResponse as ConnectionTestResponse

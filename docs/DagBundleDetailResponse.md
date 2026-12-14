@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **active** | **bool** |  | [optional] 
 **bundle_url** | **str** |  | [optional] 
-**dag_count** | **int** | Number of live Dags recorded against the bundle that the caller is permitted to see, counted on the same terms as &#x60;&#x60;GET /dags&#x60;&#x60;. | 
-**import_error_count** | **int** |  | [optional] 
+**dag_count** | **int** | Number of live Dags recorded against the bundle, including Dags the caller may not read. | 
+**import_error_count** | **int** | Number of Dag import errors recorded against the bundle. Reading the errors themselves is authorized separately, through &#x60;&#x60;GET /importErrors&#x60;&#x60;. | 
 **last_refreshed** | **datetime** |  | [optional] 
 **name** | **str** |  | 
 **team_name** | **str** |  | [optional] 

@@ -6,8 +6,8 @@ A file in a Dag bundle, as the Dag processor last saw it.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**dag_count** | **int** | Number of live Dags the file defines that the caller may read. | 
-**import_error_count** | **int** |  | [optional] 
+**dag_count** | **int** | Number of live Dags the file defines, including Dags the caller may not read. | 
+**import_error_count** | **int** | Number of import errors recorded against the file, which is at most one. Reading the error itself is authorized separately, through &#x60;&#x60;GET /importErrors&#x60;&#x60;. | 
 **last_parse_duration** | **float** |  | [optional] 
 **last_parsed_time** | **datetime** |  | [optional] 
 **relative_fileloc** | **str** |  | 

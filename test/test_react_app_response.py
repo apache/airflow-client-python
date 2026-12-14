@@ -47,6 +47,7 @@ class TestReactAppResponse(unittest.TestCase):
                 icon_dark_mode = '',
                 name = '',
                 nav_top_level = True,
+                show_icon_with_label = True,
                 url_route = ''
             )
         else:

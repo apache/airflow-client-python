@@ -24,6 +24,7 @@ from airflow_client.client.models.bulk_response import BulkResponse
 from airflow_client.client.models.connection_body import ConnectionBody
 from airflow_client.client.models.connection_collection_response import ConnectionCollectionResponse
 from airflow_client.client.models.connection_response import ConnectionResponse
+from airflow_client.client.models.connection_test_body import ConnectionTestBody
 from airflow_client.client.models.connection_test_queued_response import ConnectionTestQueuedResponse
 from airflow_client.client.models.connection_test_request_body import ConnectionTestRequestBody
 from airflow_client.client.models.connection_test_response import ConnectionTestResponse
@@ -2650,7 +2651,7 @@ class ConnectionApi:
     @validate_call
     def test_connection(
         self,
-        connection_body: ConnectionBody,
+        connection_test_body: ConnectionTestBody,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2666,10 +2667,10 @@ class ConnectionApi:
     ) -> ConnectionTestResponse:
         """Test Connection
 
-        Test an API connection.  This method first creates an in-memory transient conn_id & exports that to an env var, as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found. It also deletes the conn id env connection after the test.
+        Test an API connection.  Send only ``connection_id`` to test the stored connection as it is, or a complete connection to test it exactly as given.  This method first creates an in-memory transient conn_id & exports that to an env var, as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found. It also deletes the conn id env connection after the test.
 
-        :param connection_body: (required)
-        :type connection_body: ConnectionBody
+        :param connection_test_body: (required)
+        :type connection_test_body: ConnectionTestBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2693,7 +2694,7 @@ class ConnectionApi:
         """ # noqa: E501
 
         _param = self._test_connection_serialize(
-            connection_body=connection_body,
+            connection_test_body=connection_test_body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2702,9 +2703,9 @@ class ConnectionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectionTestResponse",
-            '400': "HTTPExceptionResponse",
             '401': "HTTPExceptionResponse",
             '403': "HTTPExceptionResponse",
+            '404': "HTTPExceptionResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2721,7 +2722,7 @@ class ConnectionApi:
     @validate_call
     def test_connection_with_http_info(
         self,
-        connection_body: ConnectionBody,
+        connection_test_body: ConnectionTestBody,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2737,10 +2738,10 @@ class ConnectionApi:
     ) -> ApiResponse[ConnectionTestResponse]:
         """Test Connection
 
-        Test an API connection.  This method first creates an in-memory transient conn_id & exports that to an env var, as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found. It also deletes the conn id env connection after the test.
+        Test an API connection.  Send only ``connection_id`` to test the stored connection as it is, or a complete connection to test it exactly as given.  This method first creates an in-memory transient conn_id & exports that to an env var, as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found. It also deletes the conn id env connection after the test.
 
-        :param connection_body: (required)
-        :type connection_body: ConnectionBody
+        :param connection_test_body: (required)
+        :type connection_test_body: ConnectionTestBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2764,7 +2765,7 @@ class ConnectionApi:
         """ # noqa: E501
 
         _param = self._test_connection_serialize(
-            connection_body=connection_body,
+            connection_test_body=connection_test_body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2773,9 +2774,9 @@ class ConnectionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectionTestResponse",
-            '400': "HTTPExceptionResponse",
             '401': "HTTPExceptionResponse",
             '403': "HTTPExceptionResponse",
+            '404': "HTTPExceptionResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2792,7 +2793,7 @@ class ConnectionApi:
     @validate_call
     def test_connection_without_preload_content(
         self,
-        connection_body: ConnectionBody,
+        connection_test_body: ConnectionTestBody,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2808,10 +2809,10 @@ class ConnectionApi:
     ) -> RESTResponseType:
         """Test Connection
 
-        Test an API connection.  This method first creates an in-memory transient conn_id & exports that to an env var, as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found. It also deletes the conn id env connection after the test.
+        Test an API connection.  Send only ``connection_id`` to test the stored connection as it is, or a complete connection to test it exactly as given.  This method first creates an in-memory transient conn_id & exports that to an env var, as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found. It also deletes the conn id env connection after the test.
 
-        :param connection_body: (required)
-        :type connection_body: ConnectionBody
+        :param connection_test_body: (required)
+        :type connection_test_body: ConnectionTestBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2835,7 +2836,7 @@ class ConnectionApi:
         """ # noqa: E501
 
         _param = self._test_connection_serialize(
-            connection_body=connection_body,
+            connection_test_body=connection_test_body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2844,9 +2845,9 @@ class ConnectionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ConnectionTestResponse",
-            '400': "HTTPExceptionResponse",
             '401': "HTTPExceptionResponse",
             '403': "HTTPExceptionResponse",
+            '404': "HTTPExceptionResponse",
             '422': "HTTPValidationError",
         }
         response_data = self.api_client.call_api(
@@ -2858,7 +2859,7 @@ class ConnectionApi:
 
     def _test_connection_serialize(
         self,
-        connection_body,
+        connection_test_body,
         _request_auth,
         _content_type,
         _headers,
@@ -2884,8 +2885,8 @@ class ConnectionApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if connection_body is not None:
-            _body_params = connection_body
+        if connection_test_body is not None:
+            _body_params = connection_test_body
 
 
         # set the HTTP header `Accept`

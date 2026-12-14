@@ -44,6 +44,7 @@ class TestDagBundleFileResponse(unittest.TestCase):
         else:
             return DagBundleFileResponse(
                 dag_count = 56,
+                import_error_count = 56,
                 relative_fileloc = '',
         )
         """

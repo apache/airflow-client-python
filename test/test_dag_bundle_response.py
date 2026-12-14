@@ -45,6 +45,7 @@ class TestDagBundleResponse(unittest.TestCase):
             )
         else:
             return DagBundleResponse(
+                import_error_count = 56,
                 name = '',
         )
         """

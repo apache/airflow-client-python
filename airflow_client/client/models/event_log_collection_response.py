@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from airflow_client.client.models.event_log_response import EventLogResponse
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,11 +26,14 @@ from pydantic_core import to_jsonable_python
 
 class EventLogCollectionResponse(BaseModel):
     """
-    Event Log Collection Response.
+    Event Log collection response supporting both offset and cursor pagination.
     """ # noqa: E501
     event_logs: List[EventLogResponse]
-    total_entries: StrictInt
-    __properties: ClassVar[List[str]] = ["event_logs", "total_entries"]
+    next_cursor: Optional[StrictStr] = None
+    previous_cursor: Optional[StrictStr] = None
+    total_entries: StrictInt = Field(description="Number of matching items. For offset pagination this is the exact total. For cursor pagination it is capped at ``total_entries_limit``; a value equal to that limit means at least that many items match.")
+    total_entries_limit: Optional[StrictInt] = None
+    __properties: ClassVar[List[str]] = ["event_logs", "next_cursor", "previous_cursor", "total_entries", "total_entries_limit"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,7 +93,10 @@ class EventLogCollectionResponse(BaseModel):
 
         _obj = cls.model_validate({
             "event_logs": [EventLogResponse.from_dict(_item) for _item in obj["event_logs"]] if obj.get("event_logs") is not None else None,
-            "total_entries": obj.get("total_entries")
+            "next_cursor": obj.get("next_cursor"),
+            "previous_cursor": obj.get("previous_cursor"),
+            "total_entries": obj.get("total_entries"),
+            "total_entries_limit": obj.get("total_entries_limit")
         })
         return _obj
 

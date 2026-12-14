@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,7 @@ class DagBundleResponse(BaseModel):
     """ # noqa: E501
     active: Optional[StrictBool] = None
     bundle_url: Optional[StrictStr] = None
-    import_error_count: Optional[StrictInt] = None
+    import_error_count: StrictInt = Field(description="Number of Dag import errors recorded against the bundle. Reading the errors themselves is authorized separately, through ``GET /importErrors``.")
     last_refreshed: Optional[datetime] = None
     name: StrictStr
     team_name: Optional[StrictStr] = None

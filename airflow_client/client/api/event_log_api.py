@@ -317,6 +317,7 @@ class EventLogApi:
         self,
         region_id: Optional[UUID] = None,
         region_index: Optional[Annotated[int, Field(strict=True, ge=-1)]] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored.")] = None,
         limit: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         order_by: Annotated[Optional[List[StrictStr]], Field(description="Attributes to order by, multi criteria sort is supported. Prefix with `-` for descending order. Supported attributes: `id, dttm, dag_id, task_id, run_id, event, logical_date, owner, owner_display_name, extra, when, event_log_id`")] = None,
@@ -360,12 +361,14 @@ class EventLogApi:
     ) -> EventLogCollectionResponse:
         """Get Event Logs
 
-        Get all Event Logs.
+        Get all Event Logs.  Supports two pagination modes:  **Offset (default):** use `limit` and `offset` query parameters. Returns `total_entries`.  **Cursor:** pass `cursor` (empty string for the first page, then `next_cursor` from the response). When `cursor` is provided, `offset` is ignored and `total_entries` is capped at `total_entries_limit` (a value equal to that limit means at least that many events match). ``next_cursor`` is ``null`` when there are no more pages; ``previous_cursor`` is ``null`` on the first page.
 
         :param region_id:
         :type region_id: UUID
         :param region_index:
         :type region_index: int
+        :param cursor: Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored.
+        :type cursor: str
         :param limit:
         :type limit: int
         :param offset:
@@ -447,6 +450,7 @@ class EventLogApi:
         _param = self._get_event_logs_serialize(
             region_id=region_id,
             region_index=region_index,
+            cursor=cursor,
             limit=limit,
             offset=offset,
             order_by=order_by,
@@ -504,6 +508,7 @@ class EventLogApi:
         self,
         region_id: Optional[UUID] = None,
         region_index: Optional[Annotated[int, Field(strict=True, ge=-1)]] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored.")] = None,
         limit: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         order_by: Annotated[Optional[List[StrictStr]], Field(description="Attributes to order by, multi criteria sort is supported. Prefix with `-` for descending order. Supported attributes: `id, dttm, dag_id, task_id, run_id, event, logical_date, owner, owner_display_name, extra, when, event_log_id`")] = None,
@@ -547,12 +552,14 @@ class EventLogApi:
     ) -> ApiResponse[EventLogCollectionResponse]:
         """Get Event Logs
 
-        Get all Event Logs.
+        Get all Event Logs.  Supports two pagination modes:  **Offset (default):** use `limit` and `offset` query parameters. Returns `total_entries`.  **Cursor:** pass `cursor` (empty string for the first page, then `next_cursor` from the response). When `cursor` is provided, `offset` is ignored and `total_entries` is capped at `total_entries_limit` (a value equal to that limit means at least that many events match). ``next_cursor`` is ``null`` when there are no more pages; ``previous_cursor`` is ``null`` on the first page.
 
         :param region_id:
         :type region_id: UUID
         :param region_index:
         :type region_index: int
+        :param cursor: Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored.
+        :type cursor: str
         :param limit:
         :type limit: int
         :param offset:
@@ -634,6 +641,7 @@ class EventLogApi:
         _param = self._get_event_logs_serialize(
             region_id=region_id,
             region_index=region_index,
+            cursor=cursor,
             limit=limit,
             offset=offset,
             order_by=order_by,
@@ -691,6 +699,7 @@ class EventLogApi:
         self,
         region_id: Optional[UUID] = None,
         region_index: Optional[Annotated[int, Field(strict=True, ge=-1)]] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored.")] = None,
         limit: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
         order_by: Annotated[Optional[List[StrictStr]], Field(description="Attributes to order by, multi criteria sort is supported. Prefix with `-` for descending order. Supported attributes: `id, dttm, dag_id, task_id, run_id, event, logical_date, owner, owner_display_name, extra, when, event_log_id`")] = None,
@@ -734,12 +743,14 @@ class EventLogApi:
     ) -> RESTResponseType:
         """Get Event Logs
 
-        Get all Event Logs.
+        Get all Event Logs.  Supports two pagination modes:  **Offset (default):** use `limit` and `offset` query parameters. Returns `total_entries`.  **Cursor:** pass `cursor` (empty string for the first page, then `next_cursor` from the response). When `cursor` is provided, `offset` is ignored and `total_entries` is capped at `total_entries_limit` (a value equal to that limit means at least that many events match). ``next_cursor`` is ``null`` when there are no more pages; ``previous_cursor`` is ``null`` on the first page.
 
         :param region_id:
         :type region_id: UUID
         :param region_index:
         :type region_index: int
+        :param cursor: Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored.
+        :type cursor: str
         :param limit:
         :type limit: int
         :param offset:
@@ -821,6 +832,7 @@ class EventLogApi:
         _param = self._get_event_logs_serialize(
             region_id=region_id,
             region_index=region_index,
+            cursor=cursor,
             limit=limit,
             offset=offset,
             order_by=order_by,
@@ -873,6 +885,7 @@ class EventLogApi:
         self,
         region_id,
         region_index,
+        cursor,
         limit,
         offset,
         order_by,
@@ -934,6 +947,10 @@ class EventLogApi:
         if region_index is not None:
             
             _query_params.append(('region_index', region_index))
+            
+        if cursor is not None:
+            
+            _query_params.append(('cursor', cursor))
             
         if limit is not None:
             

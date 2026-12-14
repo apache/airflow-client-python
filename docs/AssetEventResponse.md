@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **partition_key** | **str** |  | [optional] 
 **source_dag_id** | **str** |  | [optional] 
 **source_map_index** | **int** |  | 
+**source_region_id** | **UUID** |  | [optional] 
+**source_region_index** | **int** |  | [optional] 
 **source_run_id** | **str** |  | [optional] 
 **source_task_id** | **str** |  | [optional] 
 **source_task_instance_id** | **UUID** |  | [optional] 

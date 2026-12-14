@@ -54,7 +54,10 @@ class TestEventLogCollectionResponse(unittest.TestCase):
                         try_number = 56, 
                         when = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
-                total_entries = 56
+                next_cursor = '',
+                previous_cursor = '',
+                total_entries = 56,
+                total_entries_limit = 56
             )
         else:
             return EventLogCollectionResponse(

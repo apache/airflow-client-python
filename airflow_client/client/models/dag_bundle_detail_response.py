@@ -30,8 +30,8 @@ class DagBundleDetailResponse(BaseModel):
     """ # noqa: E501
     active: Optional[StrictBool] = None
     bundle_url: Optional[StrictStr] = None
-    dag_count: StrictInt = Field(description="Number of live Dags recorded against the bundle that the caller is permitted to see, counted on the same terms as ``GET /dags``.")
-    import_error_count: Optional[StrictInt] = None
+    dag_count: StrictInt = Field(description="Number of live Dags recorded against the bundle, including Dags the caller may not read.")
+    import_error_count: StrictInt = Field(description="Number of Dag import errors recorded against the bundle. Reading the errors themselves is authorized separately, through ``GET /importErrors``.")
     last_refreshed: Optional[datetime] = None
     name: StrictStr
     team_name: Optional[StrictStr] = None

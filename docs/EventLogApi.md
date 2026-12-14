@@ -92,11 +92,21 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_event_logs**
-> EventLogCollectionResponse get_event_logs(region_id=region_id, region_index=region_index, limit=limit, offset=offset, order_by=order_by, dag_id=dag_id, task_id=task_id, task_instance_id=task_instance_id, run_id=run_id, map_index=map_index, try_number=try_number, owner=owner, event=event, excluded_events=excluded_events, included_events=included_events, before=before, after=after, dag_id_pattern=dag_id_pattern, task_id_pattern=task_id_pattern, run_id_pattern=run_id_pattern, owner_pattern=owner_pattern, owner_display_name_pattern=owner_display_name_pattern, event_pattern=event_pattern, dag_id_prefix_pattern=dag_id_prefix_pattern, task_id_prefix_pattern=task_id_prefix_pattern, run_id_prefix_pattern=run_id_prefix_pattern, owner_prefix_pattern=owner_prefix_pattern, owner_display_name_prefix_pattern=owner_display_name_prefix_pattern, event_prefix_pattern=event_prefix_pattern, teams=teams)
+> EventLogCollectionResponse get_event_logs(region_id=region_id, region_index=region_index, cursor=cursor, limit=limit, offset=offset, order_by=order_by, dag_id=dag_id, task_id=task_id, task_instance_id=task_instance_id, run_id=run_id, map_index=map_index, try_number=try_number, owner=owner, event=event, excluded_events=excluded_events, included_events=included_events, before=before, after=after, dag_id_pattern=dag_id_pattern, task_id_pattern=task_id_pattern, run_id_pattern=run_id_pattern, owner_pattern=owner_pattern, owner_display_name_pattern=owner_display_name_pattern, event_pattern=event_pattern, dag_id_prefix_pattern=dag_id_prefix_pattern, task_id_prefix_pattern=task_id_prefix_pattern, run_id_prefix_pattern=run_id_prefix_pattern, owner_prefix_pattern=owner_prefix_pattern, owner_display_name_prefix_pattern=owner_display_name_prefix_pattern, event_prefix_pattern=event_prefix_pattern, teams=teams)
 
 Get Event Logs
 
 Get all Event Logs.
+
+Supports two pagination modes:
+
+**Offset (default):** use `limit` and `offset` query parameters. Returns `total_entries`.
+
+**Cursor:** pass `cursor` (empty string for the first page, then `next_cursor` from the response).
+When `cursor` is provided, `offset` is ignored and `total_entries` is capped at
+`total_entries_limit` (a value equal to that limit means at least that many events match).
+``next_cursor`` is ``null`` when there are no more pages; ``previous_cursor`` is ``null`` on
+the first page.
 
 ### Example
 
@@ -133,6 +143,7 @@ with airflow_client.client.ApiClient(configuration) as api_client:
     api_instance = airflow_client.client.EventLogApi(api_client)
     region_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |  (optional)
     region_index = 56 # int |  (optional)
+    cursor = 'cursor_example' # str | Cursor for keyset-based pagination. Pass an empty string for the first page, then use ``next_cursor`` from the response. When ``cursor`` is provided, ``offset`` is ignored. (optional)
     limit = 50 # int |  (optional) (default to 50)
     offset = 0 # int |  (optional) (default to 0)
     order_by = ["id"] # List[str] | Attributes to order by, multi criteria sort is supported. Prefix with `-` for descending order. Supported attributes: `id, dttm, dag_id, task_id, run_id, event, logical_date, owner, owner_display_name, extra, when, event_log_id` (optional) (default to ["id"])
@@ -164,7 +175,7 @@ with airflow_client.client.ApiClient(configuration) as api_client:
 
     try:
         # Get Event Logs
-        api_response = api_instance.get_event_logs(region_id=region_id, region_index=region_index, limit=limit, offset=offset, order_by=order_by, dag_id=dag_id, task_id=task_id, task_instance_id=task_instance_id, run_id=run_id, map_index=map_index, try_number=try_number, owner=owner, event=event, excluded_events=excluded_events, included_events=included_events, before=before, after=after, dag_id_pattern=dag_id_pattern, task_id_pattern=task_id_pattern, run_id_pattern=run_id_pattern, owner_pattern=owner_pattern, owner_display_name_pattern=owner_display_name_pattern, event_pattern=event_pattern, dag_id_prefix_pattern=dag_id_prefix_pattern, task_id_prefix_pattern=task_id_prefix_pattern, run_id_prefix_pattern=run_id_prefix_pattern, owner_prefix_pattern=owner_prefix_pattern, owner_display_name_prefix_pattern=owner_display_name_prefix_pattern, event_prefix_pattern=event_prefix_pattern, teams=teams)
+        api_response = api_instance.get_event_logs(region_id=region_id, region_index=region_index, cursor=cursor, limit=limit, offset=offset, order_by=order_by, dag_id=dag_id, task_id=task_id, task_instance_id=task_instance_id, run_id=run_id, map_index=map_index, try_number=try_number, owner=owner, event=event, excluded_events=excluded_events, included_events=included_events, before=before, after=after, dag_id_pattern=dag_id_pattern, task_id_pattern=task_id_pattern, run_id_pattern=run_id_pattern, owner_pattern=owner_pattern, owner_display_name_pattern=owner_display_name_pattern, event_pattern=event_pattern, dag_id_prefix_pattern=dag_id_prefix_pattern, task_id_prefix_pattern=task_id_prefix_pattern, run_id_prefix_pattern=run_id_prefix_pattern, owner_prefix_pattern=owner_prefix_pattern, owner_display_name_prefix_pattern=owner_display_name_prefix_pattern, event_prefix_pattern=event_prefix_pattern, teams=teams)
         print("The response of EventLogApi->get_event_logs:\n")
         pprint(api_response)
     except Exception as e:
@@ -180,6 +191,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **region_id** | **UUID**|  | [optional] 
  **region_index** | **int**|  | [optional] 
+ **cursor** | **str**| Cursor for keyset-based pagination. Pass an empty string for the first page, then use &#x60;&#x60;next_cursor&#x60;&#x60; from the response. When &#x60;&#x60;cursor&#x60;&#x60; is provided, &#x60;&#x60;offset&#x60;&#x60; is ignored. | [optional] 
  **limit** | **int**|  | [optional] [default to 50]
  **offset** | **int**|  | [optional] [default to 0]
  **order_by** | [**List[str]**](str.md)| Attributes to order by, multi criteria sort is supported. Prefix with &#x60;-&#x60; for descending order. Supported attributes: &#x60;id, dttm, dag_id, task_id, run_id, event, logical_date, owner, owner_display_name, extra, when, event_log_id&#x60; | [optional] [default to [&quot;id&quot;]]

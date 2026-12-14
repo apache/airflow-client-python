@@ -35,9 +35,10 @@ class ReactAppResponse(BaseModel):
     icon_dark_mode: Optional[StrictStr] = None
     name: StrictStr
     nav_top_level: Optional[StrictBool] = None
+    show_icon_with_label: Optional[StrictBool] = None
     url_route: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["applies_to", "bundle_url", "category", "destination", "icon", "icon_dark_mode", "name", "nav_top_level", "url_route"]
+    __properties: ClassVar[List[str]] = ["applies_to", "bundle_url", "category", "destination", "icon", "icon_dark_mode", "name", "nav_top_level", "show_icon_with_label", "url_route"]
 
     @field_validator('destination')
     def destination_validate_enum(cls, value):
@@ -115,6 +116,7 @@ class ReactAppResponse(BaseModel):
             "icon_dark_mode": obj.get("icon_dark_mode"),
             "name": obj.get("name"),
             "nav_top_level": obj.get("nav_top_level"),
+            "show_icon_with_label": obj.get("show_icon_with_label"),
             "url_route": obj.get("url_route")
         })
         # store additional fields in additional_properties

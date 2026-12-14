@@ -92,6 +92,7 @@ from airflow_client.client.models.config_section import ConfigSection
 from airflow_client.client.models.connection_body import ConnectionBody
 from airflow_client.client.models.connection_collection_response import ConnectionCollectionResponse
 from airflow_client.client.models.connection_response import ConnectionResponse
+from airflow_client.client.models.connection_test_body import ConnectionTestBody
 from airflow_client.client.models.connection_test_queued_response import ConnectionTestQueuedResponse
 from airflow_client.client.models.connection_test_request_body import ConnectionTestRequestBody
 from airflow_client.client.models.connection_test_response import ConnectionTestResponse

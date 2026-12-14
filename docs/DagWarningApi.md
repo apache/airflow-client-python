@@ -14,6 +14,9 @@ List Dag Warnings
 
 Get a list of Dag warnings.
 
+Some warnings are computed for a whole Dag file rather than for a single Dag.
+Their message is replaced with a placeholder when the file also defines Dags the user cannot read.
+
 ### Example
 
 * OAuth Authentication (OAuth2PasswordBearer):

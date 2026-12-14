@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **active** | **bool** |  | [optional] 
 **bundle_url** | **str** |  | [optional] 
-**import_error_count** | **int** |  | [optional] 
+**import_error_count** | **int** | Number of Dag import errors recorded against the bundle. Reading the errors themselves is authorized separately, through &#x60;&#x60;GET /importErrors&#x60;&#x60;. | 
 **last_refreshed** | **datetime** |  | [optional] 
 **name** | **str** |  | 
 **team_name** | **str** |  | [optional] 

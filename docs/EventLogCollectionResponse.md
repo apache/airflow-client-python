@@ -1,13 +1,16 @@
 # EventLogCollectionResponse
 
-Event Log Collection Response.
+Event Log collection response supporting both offset and cursor pagination.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **event_logs** | [**List[EventLogResponse]**](EventLogResponse.md) |  | 
-**total_entries** | **int** |  | 
+**next_cursor** | **str** |  | [optional] 
+**previous_cursor** | **str** |  | [optional] 
+**total_entries** | **int** | Number of matching items. For offset pagination this is the exact total. For cursor pagination it is capped at &#x60;&#x60;total_entries_limit&#x60;&#x60;; a value equal to that limit means at least that many items match. | 
+**total_entries_limit** | **int** |  | [optional] 
 
 ## Example
 

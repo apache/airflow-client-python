@@ -101,10 +101,9 @@ Get Dag Bundle Files
 
 List the files in a Dag bundle, ordered by path.
 
-A file is listed when the caller can read at least one Dag it defines. A file that recorded an
-import error without registering any Dag is listed too, on the same admin-by-default terms as
-``GET /importErrors`` -- a file that fails before defining a Dag has no Dag to authorize on,
-and it is the case this page most needs to show.
+Every file the bundle holds is listed, with counts covering the whole file: the bundle is
+authorized as a unit, so its contents are not narrowed to the Dags the caller may read. What a
+file's Dags contain, and the text of its import error, stay behind their own permissions.
 
 ``dag_count`` counts live Dags only. Dag rows are never deleted: a file that fails to import
 has every Dag in it marked stale, and so does a file dropped from the bundle. A file therefore
@@ -207,11 +206,8 @@ List the Dag bundles Airflow knows about.
 Reports the version of each bundle Airflow currently holds and when a Dag processor last
 refreshed it, so whoever deployed the code can tell whether it has been picked up yet.
 
-A bundle is visible to a user who can read at least one Dag recorded against it. A bundle
-holding no registered Dag at all has nothing to authorize against, so it is listed only for a
-user holding the admin-by-default ``AccessView.IMPORT_ERRORS_ALL`` for that bundle's team --
-the same view, scoped the same way, that governs import errors for a file that never
-registered a Dag.
+Needs ``AccessView.DAG_BUNDLES``. In a multi-team deployment it is checked against each
+bundle's team, and bundles of a team the caller cannot see are left out.
 
 ### Example
 

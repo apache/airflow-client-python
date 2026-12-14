@@ -39,12 +39,14 @@ class AssetEventResponse(BaseModel):
     partition_key: Optional[StrictStr] = None
     source_dag_id: Optional[StrictStr] = None
     source_map_index: StrictInt
+    source_region_id: Optional[UUID] = None
+    source_region_index: Optional[StrictInt] = None
     source_run_id: Optional[StrictStr] = None
     source_task_id: Optional[StrictStr] = None
     source_task_instance_id: Optional[UUID] = None
     timestamp: datetime
     uri: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["asset_id", "created_dagruns", "extra", "group", "id", "name", "partition_key", "source_dag_id", "source_map_index", "source_run_id", "source_task_id", "source_task_instance_id", "timestamp", "uri"]
+    __properties: ClassVar[List[str]] = ["asset_id", "created_dagruns", "extra", "group", "id", "name", "partition_key", "source_dag_id", "source_map_index", "source_region_id", "source_region_index", "source_run_id", "source_task_id", "source_task_instance_id", "timestamp", "uri"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -112,6 +114,8 @@ class AssetEventResponse(BaseModel):
             "partition_key": obj.get("partition_key"),
             "source_dag_id": obj.get("source_dag_id"),
             "source_map_index": obj.get("source_map_index"),
+            "source_region_id": obj.get("source_region_id"),
+            "source_region_index": obj.get("source_region_index"),
             "source_run_id": obj.get("source_run_id"),
             "source_task_id": obj.get("source_task_id"),
             "source_task_instance_id": obj.get("source_task_instance_id"),

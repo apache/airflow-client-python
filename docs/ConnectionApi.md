@@ -786,11 +786,14 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **test_connection**
-> ConnectionTestResponse test_connection(connection_body)
+> ConnectionTestResponse test_connection(connection_test_body)
 
 Test Connection
 
 Test an API connection.
+
+Send only ``connection_id`` to test the stored connection as it is, or a complete connection to
+test it exactly as given.
 
 This method first creates an in-memory transient conn_id & exports that to an env var,
 as some hook classes tries to find out the `conn` from their __init__ method & errors out if not found.
@@ -803,7 +806,7 @@ It also deletes the conn id env connection after the test.
 
 ```python
 import airflow_client.client
-from airflow_client.client.models.connection_body import ConnectionBody
+from airflow_client.client.models.connection_test_body import ConnectionTestBody
 from airflow_client.client.models.connection_test_response import ConnectionTestResponse
 from airflow_client.client.rest import ApiException
 from pprint import pprint
@@ -830,11 +833,11 @@ configuration = airflow_client.client.Configuration(
 with airflow_client.client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = airflow_client.client.ConnectionApi(api_client)
-    connection_body = airflow_client.client.ConnectionBody() # ConnectionBody | 
+    connection_test_body = airflow_client.client.ConnectionTestBody() # ConnectionTestBody | 
 
     try:
         # Test Connection
-        api_response = api_instance.test_connection(connection_body)
+        api_response = api_instance.test_connection(connection_test_body)
         print("The response of ConnectionApi->test_connection:\n")
         pprint(api_response)
     except Exception as e:
@@ -848,7 +851,7 @@ with airflow_client.client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **connection_body** | [**ConnectionBody**](ConnectionBody.md)|  | 
+ **connection_test_body** | [**ConnectionTestBody**](ConnectionTestBody.md)|  | 
 
 ### Return type
 
@@ -868,9 +871,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
-**400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
+**404** | Not Found |  -  |
 **422** | Validation Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
